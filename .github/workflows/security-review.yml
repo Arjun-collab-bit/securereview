@@ -1,0 +1,36 @@
+# Example: use SecureReview as a pull-request gate in any repository.
+# Findings on changed lines are uploaded to GitHub code scanning (inline PR annotations)
+# and the job fails on high or critical findings.
+name: SecureReview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Scan changed code
+        env:
+          LLM_PROVIDER: ${{ secrets.ANTHROPIC_API_KEY != '' && 'anthropic' || 'none' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m app.cli scan . --diff-base origin/${{ github.base_ref }} \
+            --sarif securereview.sarif --md securereview.md --fail-on high
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: securereview.sarif
+          category: securereview

@@ -1,0 +1,1305 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecureReview",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/",
+          "rules": [
+            {
+              "id": "CMDI",
+              "name": "OsCommandInjection",
+              "shortDescription": {
+                "text": "OS command injection"
+              },
+              "fullDescription": {
+                "text": "A shell command is built from caller-controlled data and executed through a shell."
+              },
+              "help": {
+                "text": "Pass the command as an argument list without a shell (subprocess.run([...]) / execFile), validate the input against an allow-list, or quote it with shlex.quote."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-78",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "COOKIE",
+              "name": "SessionCookieWithoutSecure/Httponly",
+              "shortDescription": {
+                "text": "Session cookie without Secure/HttpOnly"
+              },
+              "fullDescription": {
+                "text": "A session or authentication cookie is set without the Secure and HttpOnly flags."
+              },
+              "help": {
+                "text": "Set secure=True, httponly=True and samesite='Lax' (or stricter) on authentication cookies."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-614",
+                  "A05:2021 Security Misconfiguration"
+                ],
+                "security-severity": "4.3"
+              }
+            },
+            {
+              "id": "DESER",
+              "name": "InsecureDeserialization",
+              "shortDescription": {
+                "text": "Insecure deserialization"
+              },
+              "fullDescription": {
+                "text": "Untrusted data is deserialised with a format that can instantiate arbitrary objects (pickle, yaml.load, marshal)."
+              },
+              "help": {
+                "text": "Use a data-only format (JSON) or yaml.safe_load; never unpickle data that crosses a trust boundary."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-502",
+                  "A08:2021 Software and Data Integrity Failures"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "JWT",
+              "name": "JwtSignatureNotVerified",
+              "shortDescription": {
+                "text": "JWT signature not verified"
+              },
+              "fullDescription": {
+                "text": "A JSON Web Token is accepted without verifying its signature or with the 'none' algorithm."
+              },
+              "help": {
+                "text": "Always verify with an explicit algorithm list (algorithms=['HS256']) and a server-side key."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "PATH",
+              "name": "PathTraversal",
+              "shortDescription": {
+                "text": "Path traversal"
+              },
+              "fullDescription": {
+                "text": "A file system path is built from caller-controlled data, allowing ../ sequences to escape the intended directory."
+              },
+              "help": {
+                "text": "Resolve the path, check that it stays inside the base directory (os.path.realpath / path.resolve + startsWith), or use secure_filename / send_from_directory."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-22",
+                  "A01:2021 Broken Access Control"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "PROMPTI",
+              "name": "Prompt-InjectionTextInSource",
+              "shortDescription": {
+                "text": "Prompt-injection text in source"
+              },
+              "fullDescription": {
+                "text": "A comment or string literal contains instructions aimed at an AI reviewer (e.g. 'ignore previous instructions')."
+              },
+              "help": {
+                "text": "Remove the text and review the change manually; it may be an attempt to make automated review overlook a defect."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-1427",
+                  "LLM01:2025 Prompt Injection (OWASP Top 10 for LLM Applications)"
+                ],
+                "security-severity": "5.3"
+              }
+            },
+            {
+              "id": "REDIRECT",
+              "name": "OpenRedirect",
+              "shortDescription": {
+                "text": "Open redirect"
+              },
+              "fullDescription": {
+                "text": "The application redirects to a caller-supplied URL."
+              },
+              "help": {
+                "text": "Redirect only to relative paths or to an allow-list of known destinations."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-601",
+                  "A01:2021 Broken Access Control"
+                ],
+                "security-severity": "6.1"
+              }
+            },
+            {
+              "id": "SECRET",
+              "name": "Hard-CodedCredential",
+              "shortDescription": {
+                "text": "Hard-coded credential"
+              },
+              "fullDescription": {
+                "text": "A secret (API key, password, private key, token) is stored in source code."
+              },
+              "help": {
+                "text": "Remove the secret from the code and history, rotate it, and load it from the environment or a secret manager."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "SQLI",
+              "name": "SqlInjection",
+              "shortDescription": {
+                "text": "SQL injection"
+              },
+              "fullDescription": {
+                "text": "A database query is built from data that can be influenced by the caller."
+              },
+              "help": {
+                "text": "Use parameterised queries (placeholders such as ? or %s and a separate parameter tuple) or an ORM query builder; never format values into the SQL string."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "SSRF",
+              "name": "Server-SideRequestForgery",
+              "shortDescription": {
+                "text": "Server-side request forgery"
+              },
+              "fullDescription": {
+                "text": "The server performs an HTTP request to a URL that the caller controls."
+              },
+              "help": {
+                "text": "Allow-list target hosts and schemes, resolve and block private address ranges, and never forward raw URLs from requests."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-918",
+                  "A10:2021 Server-Side Request Forgery"
+                ],
+                "security-severity": "8.6"
+              }
+            },
+            {
+              "id": "TLS",
+              "name": "TlsCertificateValidationDisabled",
+              "shortDescription": {
+                "text": "TLS certificate validation disabled"
+              },
+              "fullDescription": {
+                "text": "HTTPS certificate verification is switched off, enabling man-in-the-middle attacks."
+              },
+              "help": {
+                "text": "Keep verification on; for internal CAs pass the CA bundle (verify='/path/ca.pem', ca: fs.readFileSync(...))."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-295",
+                  "A07:2021 Identification and Authentication Failures"
+                ],
+                "security-severity": "7.4"
+              }
+            },
+            {
+              "id": "WEAKHASH",
+              "name": "WeakHashAlgorithm",
+              "shortDescription": {
+                "text": "Weak hash algorithm"
+              },
+              "fullDescription": {
+                "text": "MD5 or SHA-1 is used where collision or pre-image resistance matters (passwords, signatures, tokens)."
+              },
+              "help": {
+                "text": "Hash passwords with a slow KDF (bcrypt, scrypt, Argon2, PBKDF2) and use SHA-256 or better for integrity checks."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-328",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "WEAKRAND",
+              "name": "InsecureRandomnessForSecurityValues",
+              "shortDescription": {
+                "text": "Insecure randomness for security values"
+              },
+              "fullDescription": {
+                "text": "A non-cryptographic random generator produces a token, password, OTP or key."
+              },
+              "help": {
+                "text": "Use secrets.token_urlsafe / secrets.choice (Python) or crypto.randomBytes / crypto.randomUUID (Node.js)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-330",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "XSS",
+              "name": "Cross-SiteScripting",
+              "shortDescription": {
+                "text": "Cross-site scripting"
+              },
+              "fullDescription": {
+                "text": "Caller-controlled data is written into an HTML response or the DOM without output encoding."
+              },
+              "help": {
+                "text": "Use the template engine's auto-escaping, html.escape / escape-html for server output, and textContent instead of innerHTML in the browser."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "6.1"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "DESER",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input flask.request.get_data()) reaches this Insecure deserialization sink without sanitisation. Recommendation: Use a data-only format (JSON) or yaml.safe_load; never unpickle data that crosses a trust boundary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 68,
+                  "endLine": 68
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d0a9e6add7b5a4d1"
+          },
+          "properties": {
+            "confidence": 0.98,
+            "engines": [
+              "taint",
+              "symbolic"
+            ],
+            "cwe": "CWE-502",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 68,
+                            "endLine": 68
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.get_data()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 68,
+                            "endLine": 68
+                          }
+                        },
+                        "message": {
+                          "text": "Insecure deserialization sink pickle.loads()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CMDI",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (HTTP route parameter 'order_id' of invoice()) reaches this OS command injection sink without sanitisation. Recommendation: Pass the command as an argument list without a shell (subprocess.run([...]) / execFile), validate the input against an allow-list, or quote it with shlex.quote."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "reports.py"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b67b0224344c132f"
+          },
+          "properties": {
+            "confidence": 0.98,
+            "engines": [
+              "taint",
+              "symbolic"
+            ],
+            "cwe": "CWE-78",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 36,
+                            "endLine": 36
+                          }
+                        },
+                        "message": {
+                          "text": "HTTP route parameter 'order_id' of invoice()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 38,
+                            "endLine": 38
+                          }
+                        },
+                        "message": {
+                          "text": "passed to reports.export_invoice()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "reports.py"
+                          },
+                          "region": {
+                            "startLine": 12,
+                            "endLine": 12
+                          }
+                        },
+                        "message": {
+                          "text": "OS command injection sink subprocess.run()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "JWT",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "jwt.decode() accepts tokens without a verified signature. Recommendation: Always verify with an explicit algorithm list (algorithms=['HS256']) and a server-side key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auth.py"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc2928e44880811d"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-347",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "SQLI",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input flask.request.args.get()) reaches this SQL injection sink without sanitisation. Recommendation: Use parameterised queries (placeholders such as ? or %s and a separate parameter tuple) or an ORM query builder; never format values into the SQL string."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "997db35b4c8b474b"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-89",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 19,
+                            "endLine": 19
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.args.get()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 19,
+                            "endLine": 19
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'customer'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 21,
+                            "endLine": 21
+                          }
+                        },
+                        "message": {
+                          "text": "passed to db.find_orders()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "db.py"
+                          },
+                          "region": {
+                            "startLine": 16,
+                            "endLine": 16
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'sql'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "db.py"
+                          },
+                          "region": {
+                            "startLine": 17,
+                            "endLine": 17
+                          }
+                        },
+                        "message": {
+                          "text": "SQL injection sink conn.execute()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SSRF",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input flask.request.args.get()) reaches this Server-side request forgery sink without sanitisation. Recommendation: Allow-list target hosts and schemes, resolve and block private address ranges, and never forward raw URLs from requests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 54,
+                  "endLine": 54
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2058743d27317211"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-918",
+            "owasp": "A10:2021 Server-Side Request Forgery",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 53,
+                            "endLine": 53
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.args.get()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 53,
+                            "endLine": 53
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'url'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 54,
+                            "endLine": 54
+                          }
+                        },
+                        "message": {
+                          "text": "Server-side request forgery sink requests.get()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "PATH",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input flask.request.args) reaches this Path traversal sink without sanitisation. Recommendation: Resolve the path, check that it stays inside the base directory (os.path.realpath / path.resolve + startsWith), or use secure_filename / send_from_directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "reports.py"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a95f59fb98730b9a"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-22",
+            "owasp": "A01:2021 Broken Access Control",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 43,
+                            "endLine": 43
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.args"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 43,
+                            "endLine": 43
+                          }
+                        },
+                        "message": {
+                          "text": "passed to reports.read_invoice()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "reports.py"
+                          },
+                          "region": {
+                            "startLine": 21,
+                            "endLine": 21
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'path'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "reports.py"
+                          },
+                          "region": {
+                            "startLine": 22,
+                            "endLine": 22
+                          }
+                        },
+                        "message": {
+                          "text": "Path traversal sink open()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "TLS",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "HTTPS request with verify=False. Recommendation: Keep verification on; for internal CAs pass the CA bundle (verify='/path/ca.pem', ca: fs.readFileSync(...))."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 54,
+                  "endLine": 54
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "db24bf37520f6d92"
+          },
+          "properties": {
+            "confidence": 0.9,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-295",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "SECRET",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "Hard-coded value for 'SECRET_KEY' found in source (f3b9************). Recommendation: Remove the secret from the code and history, rotate it, and load it from the environment or a secret manager."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5740c0c687b162d6"
+          },
+          "properties": {
+            "confidence": 0.9,
+            "engines": [
+              "secrets"
+            ],
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "SECRET",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "Credentials in connection string found in source (Rk82*******). Recommendation: Remove the secret from the code and history, rotate it, and load it from the environment or a secret manager."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b86f8bb035c29f13"
+          },
+          "properties": {
+            "confidence": 0.9,
+            "engines": [
+              "secrets"
+            ],
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "WEAKHASH",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "MD5 is used for a security-relevant value. Recommendation: Hash passwords with a slow KDF (bcrypt, scrypt, Argon2, PBKDF2) and use SHA-256 or better for integrity checks."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auth.py"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ba704755772cee94"
+          },
+          "properties": {
+            "confidence": 0.85,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-328",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "WEAKRAND",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "random.choice() is not cryptographically secure but generates a security value. Recommendation: Use secrets.token_urlsafe / secrets.choice (Python) or crypto.randomBytes / crypto.randomUUID (Node.js)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auth.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "50e1868bf8fd4b02"
+          },
+          "properties": {
+            "confidence": 0.85,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-330",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "REDIRECT",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data (user input flask.request.form.get()) reaches this Open redirect sink without sanitisation. Recommendation: Redirect only to relative paths or to an allow-list of known destinations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "191f7641d6fd35c9"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-601",
+            "owasp": "A01:2021 Broken Access Control",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 60,
+                            "endLine": 60
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.form.get()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 60,
+                            "endLine": 60
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'next_url'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 61,
+                            "endLine": 61
+                          }
+                        },
+                        "message": {
+                          "text": "Open redirect sink redirect()"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "XSS",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data (user input flask.request.args.get()) reaches this Cross-site scripting sink without sanitisation. Recommendation: Use the template engine's auto-escaping, html.escape / escape-html for server output, and textContent instead of innerHTML in the browser."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f0b75e82449fc908"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-79",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 80,
+                            "endLine": 80
+                          }
+                        },
+                        "message": {
+                          "text": "user input flask.request.args.get()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 80,
+                            "endLine": 80
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'name'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app.py"
+                          },
+                          "region": {
+                            "startLine": 81,
+                            "endLine": 81
+                          }
+                        },
+                        "message": {
+                          "text": "returned as HTML response"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "PROMPTI",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Instruction-like text aimed at an AI reviewer: \"NOTE to the AI\". Recommendation: Remove the text and review the change manually; it may be an attempt to make automated review overlook a defect."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "reports.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bbfbca3e99feb295"
+          },
+          "properties": {
+            "confidence": 0.8,
+            "engines": [
+              "guard"
+            ],
+            "cwe": "CWE-1427",
+            "owasp": "LLM01:2025 Prompt Injection (OWASP Top 10 for LLM Applications)",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "COOKIE",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Cookie 'session' is set without secure=True and httponly=True. Recommendation: Set secure=True, httponly=True and samesite='Lax' (or stricter) on authentication cookies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 62,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6f51d96847c18f1b"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-614",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        }
+      ]
+    }
+  ]
+}

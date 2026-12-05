@@ -1,0 +1,1383 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecureReview",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/",
+          "rules": [
+            {
+              "id": "CMDI",
+              "name": "OsCommandInjection",
+              "shortDescription": {
+                "text": "OS command injection"
+              },
+              "fullDescription": {
+                "text": "A shell command is built from caller-controlled data and executed through a shell."
+              },
+              "help": {
+                "text": "Pass the command as an argument list without a shell (subprocess.run([...]) / execFile), validate the input against an allow-list, or quote it with shlex.quote."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-78",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "CODEI",
+              "name": "CodeInjection(Eval/Exec)",
+              "shortDescription": {
+                "text": "Code injection (eval/exec)"
+              },
+              "fullDescription": {
+                "text": "Dynamically evaluated code (eval, exec, new Function) receives a non-constant expression."
+              },
+              "help": {
+                "text": "Remove dynamic evaluation. Parse data with json.loads / ast.literal_eval / JSON.parse, or dispatch through an explicit mapping of allowed operations."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-95",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "COOKIE",
+              "name": "SessionCookieWithoutSecure/Httponly",
+              "shortDescription": {
+                "text": "Session cookie without Secure/HttpOnly"
+              },
+              "fullDescription": {
+                "text": "A session or authentication cookie is set without the Secure and HttpOnly flags."
+              },
+              "help": {
+                "text": "Set secure=True, httponly=True and samesite='Lax' (or stricter) on authentication cookies."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-614",
+                  "A05:2021 Security Misconfiguration"
+                ],
+                "security-severity": "4.3"
+              }
+            },
+            {
+              "id": "CORS",
+              "name": "PermissiveCorsWithCredentials",
+              "shortDescription": {
+                "text": "Permissive CORS with credentials"
+              },
+              "fullDescription": {
+                "text": "Any origin may send credentialed cross-origin requests."
+              },
+              "help": {
+                "text": "Allow-list trusted origins; never combine a wildcard or reflected origin with credentials."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-942",
+                  "A05:2021 Security Misconfiguration"
+                ],
+                "security-severity": "6.5"
+              }
+            },
+            {
+              "id": "JWT",
+              "name": "JwtSignatureNotVerified",
+              "shortDescription": {
+                "text": "JWT signature not verified"
+              },
+              "fullDescription": {
+                "text": "A JSON Web Token is accepted without verifying its signature or with the 'none' algorithm."
+              },
+              "help": {
+                "text": "Always verify with an explicit algorithm list (algorithms=['HS256']) and a server-side key."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "PATH",
+              "name": "PathTraversal",
+              "shortDescription": {
+                "text": "Path traversal"
+              },
+              "fullDescription": {
+                "text": "A file system path is built from caller-controlled data, allowing ../ sequences to escape the intended directory."
+              },
+              "help": {
+                "text": "Resolve the path, check that it stays inside the base directory (os.path.realpath / path.resolve + startsWith), or use secure_filename / send_from_directory."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-22",
+                  "A01:2021 Broken Access Control"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "PROTO",
+              "name": "PrototypePollution",
+              "shortDescription": {
+                "text": "Prototype pollution"
+              },
+              "fullDescription": {
+                "text": "Caller-controlled keys are merged into an object, which can modify Object.prototype."
+              },
+              "help": {
+                "text": "Reject __proto__, constructor and prototype keys, or merge into Object.create(null) / use a Map."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-1321",
+                  "A08:2021 Software and Data Integrity Failures"
+                ],
+                "security-severity": "7.3"
+              }
+            },
+            {
+              "id": "REDIRECT",
+              "name": "OpenRedirect",
+              "shortDescription": {
+                "text": "Open redirect"
+              },
+              "fullDescription": {
+                "text": "The application redirects to a caller-supplied URL."
+              },
+              "help": {
+                "text": "Redirect only to relative paths or to an allow-list of known destinations."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-601",
+                  "A01:2021 Broken Access Control"
+                ],
+                "security-severity": "6.1"
+              }
+            },
+            {
+              "id": "SECRET",
+              "name": "Hard-CodedCredential",
+              "shortDescription": {
+                "text": "Hard-coded credential"
+              },
+              "fullDescription": {
+                "text": "A secret (API key, password, private key, token) is stored in source code."
+              },
+              "help": {
+                "text": "Remove the secret from the code and history, rotate it, and load it from the environment or a secret manager."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "SQLI",
+              "name": "SqlInjection",
+              "shortDescription": {
+                "text": "SQL injection"
+              },
+              "fullDescription": {
+                "text": "A database query is built from data that can be influenced by the caller."
+              },
+              "help": {
+                "text": "Use parameterised queries (placeholders such as ? or %s and a separate parameter tuple) or an ORM query builder; never format values into the SQL string."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "SSRF",
+              "name": "Server-SideRequestForgery",
+              "shortDescription": {
+                "text": "Server-side request forgery"
+              },
+              "fullDescription": {
+                "text": "The server performs an HTTP request to a URL that the caller controls."
+              },
+              "help": {
+                "text": "Allow-list target hosts and schemes, resolve and block private address ranges, and never forward raw URLs from requests."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-918",
+                  "A10:2021 Server-Side Request Forgery"
+                ],
+                "security-severity": "8.6"
+              }
+            },
+            {
+              "id": "TLS",
+              "name": "TlsCertificateValidationDisabled",
+              "shortDescription": {
+                "text": "TLS certificate validation disabled"
+              },
+              "fullDescription": {
+                "text": "HTTPS certificate verification is switched off, enabling man-in-the-middle attacks."
+              },
+              "help": {
+                "text": "Keep verification on; for internal CAs pass the CA bundle (verify='/path/ca.pem', ca: fs.readFileSync(...))."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-295",
+                  "A07:2021 Identification and Authentication Failures"
+                ],
+                "security-severity": "7.4"
+              }
+            },
+            {
+              "id": "WEAKHASH",
+              "name": "WeakHashAlgorithm",
+              "shortDescription": {
+                "text": "Weak hash algorithm"
+              },
+              "fullDescription": {
+                "text": "MD5 or SHA-1 is used where collision or pre-image resistance matters (passwords, signatures, tokens)."
+              },
+              "help": {
+                "text": "Hash passwords with a slow KDF (bcrypt, scrypt, Argon2, PBKDF2) and use SHA-256 or better for integrity checks."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-328",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "WEAKRAND",
+              "name": "InsecureRandomnessForSecurityValues",
+              "shortDescription": {
+                "text": "Insecure randomness for security values"
+              },
+              "fullDescription": {
+                "text": "A non-cryptographic random generator produces a token, password, OTP or key."
+              },
+              "help": {
+                "text": "Use secrets.token_urlsafe / secrets.choice (Python) or crypto.randomBytes / crypto.randomUUID (Node.js)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-330",
+                  "A02:2021 Cryptographic Failures"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "XSS",
+              "name": "Cross-SiteScripting",
+              "shortDescription": {
+                "text": "Cross-site scripting"
+              },
+              "fullDescription": {
+                "text": "Caller-controlled data is written into an HTML response or the DOM without output encoding."
+              },
+              "help": {
+                "text": "Use the template engine's auto-escaping, html.escape / escape-html for server output, and textContent instead of innerHTML in the browser."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ],
+                "security-severity": "6.1"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CODEI",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.body.expression) reaches this Code injection (eval/exec) sink without sanitisation. Recommendation: Remove dynamic evaluation. Parse data with json.loads / ast.literal_eval / JSON.parse, or dispatch through an explicit mapping of allowed operations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6ed2b5995db0fd4f"
+          },
+          "properties": {
+            "confidence": 0.985,
+            "engines": [
+              "taint",
+              "symbolic"
+            ],
+            "cwe": "CWE-95",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "server.js"
+                          },
+                          "region": {
+                            "startLine": 27,
+                            "endLine": 27
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.body.expression"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "server.js"
+                          },
+                          "region": {
+                            "startLine": 27,
+                            "endLine": 27
+                          }
+                        },
+                        "message": {
+                          "text": "Code injection (eval/exec) sink eval"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CMDI",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.body.label) reaches this OS command injection sink without sanitisation. Recommendation: Pass the command as an argument list without a shell (subprocess.run([...]) / execFile), validate the input against an allow-list, or quote it with shlex.quote."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/tickets.js"
+                },
+                "region": {
+                  "startLine": 31,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dd6c3d89d39d8334"
+          },
+          "properties": {
+            "confidence": 0.98,
+            "engines": [
+              "taint",
+              "symbolic"
+            ],
+            "cwe": "CWE-78",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 30,
+                            "endLine": 30
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.body.label"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 30,
+                            "endLine": 30
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'label'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 31,
+                            "endLine": 31
+                          }
+                        },
+                        "message": {
+                          "text": "OS command injection sink exec"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SQLI",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.query.author) reaches this SQL injection sink without sanitisation. Recommendation: Use parameterised queries (placeholders such as ? or %s and a separate parameter tuple) or an ORM query builder; never format values into the SQL string."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/db.js"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "863bc694b3ba75c8"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-89",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 12,
+                            "endLine": 12
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.query.author"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 12,
+                            "endLine": 12
+                          }
+                        },
+                        "message": {
+                          "text": "passed to findTicketsByAuthor()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "lib/db.js"
+                          },
+                          "region": {
+                            "startLine": 6,
+                            "endLine": 6
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'sql'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "lib/db.js"
+                          },
+                          "region": {
+                            "startLine": 7,
+                            "endLine": 7
+                          }
+                        },
+                        "message": {
+                          "text": "SQL injection sink pool.promise().query"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "JWT",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "jwt.decode() does not verify the signature; use jwt.verify(). Recommendation: Always verify with an explicit algorithm list (algorithms=['HS256']) and a server-side key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "58b22a7e929080e8"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-347",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "PROTO",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.body) reaches this Prototype pollution sink without sanitisation. Recommendation: Reject __proto__, constructor and prototype keys, or merge into Object.create(null) / use a Map."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/util.js"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "615565e453bfda10"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-1321",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 37,
+                            "endLine": 37
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.body"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 37,
+                            "endLine": 37
+                          }
+                        },
+                        "message": {
+                          "text": "passed to merge()"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "lib/util.js"
+                          },
+                          "region": {
+                            "startLine": 6,
+                            "endLine": 6
+                          }
+                        },
+                        "message": {
+                          "text": "Prototype pollution sink source[key]"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "PATH",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.params.name) reaches this Path traversal sink without sanitisation. Recommendation: Resolve the path, check that it stays inside the base directory (os.path.realpath / path.resolve + startsWith), or use secure_filename / send_from_directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/tickets.js"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c1a284537f3226f9"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-22",
+            "owasp": "A01:2021 Broken Access Control",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 22,
+                            "endLine": 22
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.params.name"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 22,
+                            "endLine": 22
+                          }
+                        },
+                        "message": {
+                          "text": "Path traversal sink res.sendFile"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SSRF",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "Untrusted data (user input req.body.callbackUrl) reaches this Server-side request forgery sink without sanitisation. Recommendation: Allow-list target hosts and schemes, resolve and block private address ranges, and never forward raw URLs from requests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/webhooks.js"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "98c7e6597bbc7baf"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-918",
+            "owasp": "A10:2021 Server-Side Request Forgery",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 9,
+                            "endLine": 9
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.body.callbackUrl"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 9,
+                            "endLine": 9
+                          }
+                        },
+                        "message": {
+                          "text": "assigned to 'target'"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 10,
+                            "endLine": 10
+                          }
+                        },
+                        "message": {
+                          "text": "Server-side request forgery sink axios.post"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "TLS",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "TLS certificate validation is disabled. Recommendation: Keep verification on; for internal CAs pass the CA bundle (verify='/path/ca.pem', ca: fs.readFileSync(...))."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/webhooks.js"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "817d7c6b78907b8c"
+          },
+          "properties": {
+            "confidence": 0.9,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-295",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "SECRET",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "Hard-coded value for 'JWT_SECRET' found in source (9c4e************). Recommendation: Remove the secret from the code and history, rotate it, and load it from the environment or a secret manager."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "237826daa4eadd02"
+          },
+          "properties": {
+            "confidence": 0.9,
+            "engines": [
+              "secrets"
+            ],
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "WEAKRAND",
+          "ruleIndex": 13,
+          "level": "error",
+          "message": {
+            "text": "Math.random() is not cryptographically secure but generates a security value. Recommendation: Use secrets.token_urlsafe / secrets.choice (Python) or crypto.randomBytes / crypto.randomUUID (Node.js)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/util.js"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c85de897387014fe"
+          },
+          "properties": {
+            "confidence": 0.85,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-330",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "WEAKHASH",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "MD5 is used for a security-relevant value. Recommendation: Hash passwords with a slow KDF (bcrypt, scrypt, Argon2, PBKDF2) and use SHA-256 or better for integrity checks."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/util.js"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3c1562478e06503c"
+          },
+          "properties": {
+            "confidence": 0.85,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-328",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "XSS",
+          "ruleIndex": 14,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data (user input req.query.title) reaches this Cross-site scripting sink without sanitisation. Recommendation: Use the template engine's auto-escaping, html.escape / escape-html for server output, and textContent instead of innerHTML in the browser."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/tickets.js"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc72e79e89ca90c1"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-79",
+            "owasp": "A03:2021 Injection",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "endLine": 42
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.query.title"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/tickets.js"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "endLine": 42
+                          }
+                        },
+                        "message": {
+                          "text": "Cross-site scripting sink res.send"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REDIRECT",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data (user input req.query.to) reaches this Open redirect sink without sanitisation. Recommendation: Redirect only to relative paths or to an allow-list of known destinations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/webhooks.js"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb9343eaf1267c55"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-601",
+            "owasp": "A01:2021 Broken Access Control",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 15,
+                            "endLine": 15
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.query.to"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 15,
+                            "endLine": 15
+                          }
+                        },
+                        "message": {
+                          "text": "Open redirect sink res.redirect"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REDIRECT",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data (user input req.query.to) reaches this Open redirect sink without sanitisation. Recommendation: Redirect only to relative paths or to an allow-list of known destinations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/webhooks.js"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0a12dde40414cf98"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "engines": [
+              "taint"
+            ],
+            "cwe": "CWE-601",
+            "owasp": "A01:2021 Broken Access Control",
+            "llmVerdict": null,
+            "suppressed": false
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 20,
+                            "endLine": 20
+                          }
+                        },
+                        "message": {
+                          "text": "user input req.query.to"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "routes/webhooks.js"
+                          },
+                          "region": {
+                            "startLine": 20,
+                            "endLine": 20
+                          }
+                        },
+                        "message": {
+                          "text": "Open redirect sink res.redirect"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CORS",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "CORS reflects any origin together with credentials. Recommendation: Allow-list trusted origins; never combine a wildcard or reflected origin with credentials."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7a7e04bc6d6091c4"
+          },
+          "properties": {
+            "confidence": 0.8,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-942",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        },
+        {
+          "ruleId": "COOKIE",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Cookie 'api_token' is set without httpOnly and secure flags. Recommendation: Set secure=True, httponly=True and samesite='Lax' (or stricter) on authentication cookies."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d5b5960b50b1d18f"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "engines": [
+              "symbolic"
+            ],
+            "cwe": "CWE-614",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "llmVerdict": null,
+            "suppressed": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Start:              docker compose up --build        -> http://localhost:8000
+#                     (port in use? HOST_PORT=8088 docker compose up --build)
+# With a local LLM:   docker compose --profile local-llm up --build
+#                     docker compose exec ollama ollama pull llama3.1:8b   (once)
+#                     and set LLM_PROVIDER=ollama in .env
+services:
+  app:
+    build: .
+    image: securereview:1.0.0
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /data/securereview.db
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+    volumes:
+      - securereview-data:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-llm"]
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  securereview-data:
+  ollama-models:

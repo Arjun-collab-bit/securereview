@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureReview - AI-assisted secure code review</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img src="/static/favicon.svg" alt="" width="28" height="28">
+      <span>SecureReview</span>
+    </a>
+    <nav>
+      <a href="#/" data-nav="new">New scan</a>
+      <a href="#/scans" data-nav="scans">History</a>
+      <a href="#/rules" data-nav="rules">Rules</a>
+      <a href="#/about" data-nav="about">How it works</a>
+    </nav>
+    <span id="llm-status" class="pill">…</span>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <footer class="footer">SecureReview · hybrid static analysis + AI review · findings are advisory, verify before merging</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

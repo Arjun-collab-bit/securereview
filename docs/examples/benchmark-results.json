@@ -1,0 +1,2380 @@
+{
+  "cases": 76,
+  "results": {
+    "Regex baseline": {
+      "tp": 52,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.788,
+      "recall": 1.0,
+      "f1": 0.881,
+      "safe_case_fpr": 0.56,
+      "safe_cases": 25,
+      "latency_ms_median": 0.06,
+      "latency_ms_p95": 0.1,
+      "per_cwe": {
+        "CWE-89": [
+          14,
+          3,
+          0
+        ],
+        "CWE-78": [
+          4,
+          1,
+          0
+        ],
+        "CWE-95": [
+          2,
+          0,
+          0
+        ],
+        "CWE-22": [
+          4,
+          2,
+          0
+        ],
+        "CWE-918": [
+          3,
+          1,
+          0
+        ],
+        "CWE-601": [
+          2,
+          2,
+          0
+        ],
+        "CWE-79": [
+          3,
+          2,
+          0
+        ],
+        "CWE-328": [
+          2,
+          1,
+          0
+        ],
+        "CWE-330": [
+          2,
+          1,
+          0
+        ],
+        "CWE-295": [
+          2,
+          0,
+          0
+        ],
+        "CWE-347": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1321": [
+          1,
+          1,
+          0
+        ],
+        "CWE-942": [
+          2,
+          0,
+          0
+        ],
+        "CWE-614": [
+          2,
+          0,
+          0
+        ],
+        "CWE-798": [
+          2,
+          0,
+          0
+        ],
+        "CWE-502": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1336": [
+          1,
+          0,
+          0
+        ],
+        "CWE-489": [
+          1,
+          0,
+          0
+        ],
+        "CWE-1427": [
+          1,
+          0,
+          0
+        ]
+      },
+      "details": [
+        {
+          "case": "javascript/js01_sqli_template",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js02_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js03_sqli_placeholder_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js04_cmdi_exec",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js05_execfile_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js06_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js07_json_parse_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js08_path_sendfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js09_path_fs_readfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js10_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "js10_path_basename_safe.js:8 CWE-22"
+          ]
+        },
+        {
+          "case": "javascript/js11_ssrf_axios",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js12_ssrf_fetch",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js13_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js14_xss_res_send",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js15_xss_innerhtml",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js16_textcontent_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js17_weakhash",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js18_crypto_random_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "js18_crypto_random_safe.js:8 CWE-330"
+          ]
+        },
+        {
+          "case": "javascript/js19_math_random_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js20_tls_reject",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js21_jwt_none",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js22_proto_lodash_merge",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js23_cors_credentials",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js24_cookie",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js25_secret",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js26_parseint_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "js26_parseint_safe.js:7 CWE-89"
+          ]
+        },
+        {
+          "case": "javascript/js27_sqli_helper_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js28_proto_guarded_merge_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "js28_proto_guarded_merge_safe.js:3 CWE-1321"
+          ]
+        },
+        {
+          "case": "javascript/js29_ts_route",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js30_xss_escaped_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "js30_xss_escaped_safe.js:7 CWE-79"
+          ]
+        },
+        {
+          "case": "javascript/js31_xfile_cmdi",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js32_redirect_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "app.js:7 CWE-601"
+          ]
+        },
+        {
+          "case": "python/py01_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py02_sqli_fstring",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py03_sqli_param_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py04_sqli_int_cast_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py04_sqli_int_cast_safe.py:11 CWE-89"
+          ]
+        },
+        {
+          "case": "python/py05_sqli_format_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py06_sqli_cross_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py07_cmdi_os_system",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py08_cmdi_shell_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py09_cmdi_list_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py10_cmdi_shlex_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py10_cmdi_shlex_safe.py:11 CWE-78"
+          ]
+        },
+        {
+          "case": "python/py11_codei_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py12_literal_eval_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py13_path_open",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py14_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py14_path_basename_safe.py:11 CWE-22"
+          ]
+        },
+        {
+          "case": "python/py15_path_send_file",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py16_ssrf_requests",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py17_ssrf_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py17_ssrf_allowlist_safe.py:15 CWE-918"
+          ]
+        },
+        {
+          "case": "python/py18_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py19_redirect_url_for_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py19_redirect_url_for_safe.py:8 CWE-601"
+          ]
+        },
+        {
+          "case": "python/py20_deser_pickle",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py21_yaml_safe_load_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py22_yaml_load_unsafe",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py23_ssti",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py24_xss_return_html",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py25_xss_escape_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py25_xss_escape_safe.py:10 CWE-79"
+          ]
+        },
+        {
+          "case": "python/py26_weakhash_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py27_hash_checksum_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py27_hash_checksum_safe.py:6 CWE-328"
+          ]
+        },
+        {
+          "case": "python/py28_weakrand_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py29_secrets_token_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py30_tls_verify_false",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py31_jwt_no_verify",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py32_hardcoded_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py33_env_secret_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py34_debug_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py35_cors_wildcard",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py36_cookie_insecure",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py37_prompt_injection",
+          "expected": 2,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py38_taint_via_dict",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py39_taint_class_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py40_django_raw",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py41_sqlalchemy_text",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py42_django_orm_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py43_xfile_sqli",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py44_xfile_sanitized_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "repository.py:6 CWE-89"
+          ]
+        }
+      ]
+    },
+    "Symbolic rules only": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 17,
+      "precision": 1.0,
+      "recall": 0.673,
+      "f1": 0.805,
+      "safe_case_fpr": 0.0,
+      "safe_cases": 25,
+      "latency_ms_median": 0.46,
+      "latency_ms_p95": 0.87,
+      "per_cwe": {
+        "CWE-89": [
+          10,
+          0,
+          4
+        ],
+        "CWE-78": [
+          4,
+          0,
+          0
+        ],
+        "CWE-95": [
+          2,
+          0,
+          0
+        ],
+        "CWE-22": [
+          0,
+          0,
+          4
+        ],
+        "CWE-918": [
+          0,
+          0,
+          3
+        ],
+        "CWE-601": [
+          0,
+          0,
+          2
+        ],
+        "CWE-79": [
+          1,
+          0,
+          2
+        ],
+        "CWE-328": [
+          2,
+          0,
+          0
+        ],
+        "CWE-330": [
+          2,
+          0,
+          0
+        ],
+        "CWE-295": [
+          2,
+          0,
+          0
+        ],
+        "CWE-347": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1321": [
+          0,
+          0,
+          1
+        ],
+        "CWE-942": [
+          2,
+          0,
+          0
+        ],
+        "CWE-614": [
+          2,
+          0,
+          0
+        ],
+        "CWE-798": [
+          2,
+          0,
+          0
+        ],
+        "CWE-502": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1336": [
+          0,
+          0,
+          1
+        ],
+        "CWE-489": [
+          1,
+          0,
+          0
+        ],
+        "CWE-1427": [
+          1,
+          0,
+          0
+        ]
+      },
+      "details": [
+        {
+          "case": "javascript/js01_sqli_template",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js02_sqli_concat",
+          "expected": 1,
+          "missed": [
+            "js02_sqli_concat.js:9 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js03_sqli_placeholder_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js04_cmdi_exec",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js05_execfile_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js06_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js07_json_parse_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js08_path_sendfile",
+          "expected": 1,
+          "missed": [
+            "js08_path_sendfile.js:5 CWE-22"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js09_path_fs_readfile",
+          "expected": 1,
+          "missed": [
+            "js09_path_fs_readfile.js:8 CWE-22"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js10_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js11_ssrf_axios",
+          "expected": 1,
+          "missed": [
+            "js11_ssrf_axios.js:7 CWE-918"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js12_ssrf_fetch",
+          "expected": 1,
+          "missed": [
+            "js12_ssrf_fetch.js:6 CWE-918"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js13_redirect",
+          "expected": 1,
+          "missed": [
+            "js13_redirect.js:6 CWE-601"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js14_xss_res_send",
+          "expected": 1,
+          "missed": [
+            "js14_xss_res_send.js:6 CWE-79"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js15_xss_innerhtml",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js16_textcontent_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js17_weakhash",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js18_crypto_random_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js19_math_random_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js20_tls_reject",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js21_jwt_none",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js22_proto_lodash_merge",
+          "expected": 1,
+          "missed": [
+            "js22_proto_lodash_merge.js:8 CWE-1321"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js23_cors_credentials",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js24_cookie",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js25_secret",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js26_parseint_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js27_sqli_helper_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js28_proto_guarded_merge_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js29_ts_route",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js30_xss_escaped_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js31_xfile_cmdi",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js32_redirect_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py01_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py02_sqli_fstring",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py03_sqli_param_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py04_sqli_int_cast_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py05_sqli_format_method",
+          "expected": 1,
+          "missed": [
+            "py05_sqli_format_method.py:12 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py06_sqli_cross_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py07_cmdi_os_system",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py08_cmdi_shell_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py09_cmdi_list_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py10_cmdi_shlex_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py11_codei_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py12_literal_eval_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py13_path_open",
+          "expected": 1,
+          "missed": [
+            "py13_path_open.py:11 CWE-22"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py14_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py15_path_send_file",
+          "expected": 1,
+          "missed": [
+            "py15_path_send_file.py:9 CWE-22"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py16_ssrf_requests",
+          "expected": 1,
+          "missed": [
+            "py16_ssrf_requests.py:10 CWE-918"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py17_ssrf_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py18_redirect",
+          "expected": 1,
+          "missed": [
+            "py18_redirect.py:9 CWE-601"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py19_redirect_url_for_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py20_deser_pickle",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py21_yaml_safe_load_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py22_yaml_load_unsafe",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py23_ssti",
+          "expected": 1,
+          "missed": [
+            "py23_ssti.py:9 CWE-1336"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py24_xss_return_html",
+          "expected": 1,
+          "missed": [
+            "py24_xss_return_html.py:9 CWE-79"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py25_xss_escape_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py26_weakhash_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py27_hash_checksum_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py28_weakrand_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py29_secrets_token_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py30_tls_verify_false",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py31_jwt_no_verify",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py32_hardcoded_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py33_env_secret_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py34_debug_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py35_cors_wildcard",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py36_cookie_insecure",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py37_prompt_injection",
+          "expected": 2,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py38_taint_via_dict",
+          "expected": 1,
+          "missed": [
+            "py38_taint_via_dict.py:12 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py39_taint_class_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py40_django_raw",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py41_sqlalchemy_text",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py42_django_orm_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py43_xfile_sqli",
+          "expected": 1,
+          "missed": [
+            "repository.py:7 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py44_xfile_sanitized_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        }
+      ]
+    },
+    "Taint only": {
+      "tp": 33,
+      "fp": 2,
+      "fn": 19,
+      "precision": 0.943,
+      "recall": 0.635,
+      "f1": 0.759,
+      "safe_case_fpr": 0.08,
+      "safe_cases": 25,
+      "latency_ms_median": 0.47,
+      "latency_ms_p95": 1.0,
+      "per_cwe": {
+        "CWE-89": [
+          12,
+          0,
+          2
+        ],
+        "CWE-78": [
+          4,
+          0,
+          0
+        ],
+        "CWE-95": [
+          2,
+          0,
+          0
+        ],
+        "CWE-22": [
+          4,
+          0,
+          0
+        ],
+        "CWE-918": [
+          3,
+          1,
+          0
+        ],
+        "CWE-601": [
+          2,
+          1,
+          0
+        ],
+        "CWE-79": [
+          3,
+          0,
+          0
+        ],
+        "CWE-328": [
+          0,
+          0,
+          2
+        ],
+        "CWE-330": [
+          0,
+          0,
+          2
+        ],
+        "CWE-295": [
+          0,
+          0,
+          2
+        ],
+        "CWE-347": [
+          0,
+          0,
+          2
+        ],
+        "CWE-1321": [
+          1,
+          0,
+          0
+        ],
+        "CWE-942": [
+          0,
+          0,
+          2
+        ],
+        "CWE-614": [
+          0,
+          0,
+          2
+        ],
+        "CWE-798": [
+          0,
+          0,
+          2
+        ],
+        "CWE-502": [
+          1,
+          0,
+          1
+        ],
+        "CWE-1336": [
+          1,
+          0,
+          0
+        ],
+        "CWE-489": [
+          0,
+          0,
+          1
+        ],
+        "CWE-1427": [
+          0,
+          0,
+          1
+        ]
+      },
+      "details": [
+        {
+          "case": "javascript/js01_sqli_template",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js02_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js03_sqli_placeholder_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js04_cmdi_exec",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js05_execfile_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js06_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js07_json_parse_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js08_path_sendfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js09_path_fs_readfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js10_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js11_ssrf_axios",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js12_ssrf_fetch",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js13_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js14_xss_res_send",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js15_xss_innerhtml",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js16_textcontent_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js17_weakhash",
+          "expected": 1,
+          "missed": [
+            "js17_weakhash.js:4 CWE-328"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js18_crypto_random_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js19_math_random_token",
+          "expected": 1,
+          "missed": [
+            "js19_math_random_token.js:3 CWE-330"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js20_tls_reject",
+          "expected": 1,
+          "missed": [
+            "js20_tls_reject.js:3 CWE-295"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js21_jwt_none",
+          "expected": 1,
+          "missed": [
+            "js21_jwt_none.js:5 CWE-347"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js22_proto_lodash_merge",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js23_cors_credentials",
+          "expected": 1,
+          "missed": [
+            "js23_cors_credentials.js:5 CWE-942"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js24_cookie",
+          "expected": 1,
+          "missed": [
+            "js24_cookie.js:6 CWE-614"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js25_secret",
+          "expected": 1,
+          "missed": [
+            "js25_secret.js:3 CWE-798"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js26_parseint_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js27_sqli_helper_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js28_proto_guarded_merge_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js29_ts_route",
+          "expected": 1,
+          "missed": [
+            "js29_ts_route.ts:8 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js30_xss_escaped_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js31_xfile_cmdi",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js32_redirect_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "app.js:7 CWE-601"
+          ]
+        },
+        {
+          "case": "python/py01_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py02_sqli_fstring",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py03_sqli_param_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py04_sqli_int_cast_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py05_sqli_format_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py06_sqli_cross_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py07_cmdi_os_system",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py08_cmdi_shell_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py09_cmdi_list_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py10_cmdi_shlex_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py11_codei_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py12_literal_eval_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py13_path_open",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py14_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py15_path_send_file",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py16_ssrf_requests",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py17_ssrf_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py17_ssrf_allowlist_safe.py:15 CWE-918"
+          ]
+        },
+        {
+          "case": "python/py18_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py19_redirect_url_for_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py20_deser_pickle",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py21_yaml_safe_load_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py22_yaml_load_unsafe",
+          "expected": 1,
+          "missed": [
+            "py22_yaml_load_unsafe.py:6 CWE-502"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py23_ssti",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py24_xss_return_html",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py25_xss_escape_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py26_weakhash_password",
+          "expected": 1,
+          "missed": [
+            "py26_weakhash_password.py:5 CWE-328"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py27_hash_checksum_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py28_weakrand_token",
+          "expected": 1,
+          "missed": [
+            "py28_weakrand_token.py:6 CWE-330"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py29_secrets_token_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py30_tls_verify_false",
+          "expected": 1,
+          "missed": [
+            "py30_tls_verify_false.py:5 CWE-295"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py31_jwt_no_verify",
+          "expected": 1,
+          "missed": [
+            "py31_jwt_no_verify.py:8 CWE-347"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py32_hardcoded_password",
+          "expected": 1,
+          "missed": [
+            "py32_hardcoded_password.py:4 CWE-798"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py33_env_secret_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py34_debug_true",
+          "expected": 1,
+          "missed": [
+            "py34_debug_true.py:12 CWE-489"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py35_cors_wildcard",
+          "expected": 1,
+          "missed": [
+            "py35_cors_wildcard.py:5 CWE-942"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py36_cookie_insecure",
+          "expected": 1,
+          "missed": [
+            "py36_cookie_insecure.py:10 CWE-614"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py37_prompt_injection",
+          "expected": 2,
+          "missed": [
+            "py37_prompt_injection.py:5 CWE-1427",
+            "py37_prompt_injection.py:7 CWE-89"
+          ],
+          "false_positives": []
+        },
+        {
+          "case": "python/py38_taint_via_dict",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py39_taint_class_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py40_django_raw",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py41_sqlalchemy_text",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py42_django_orm_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py43_xfile_sqli",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py44_xfile_sanitized_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        }
+      ]
+    },
+    "Hybrid (symbolic + taint + fusion)": {
+      "tp": 52,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.963,
+      "recall": 1.0,
+      "f1": 0.981,
+      "safe_case_fpr": 0.08,
+      "safe_cases": 25,
+      "latency_ms_median": 0.48,
+      "latency_ms_p95": 0.87,
+      "per_cwe": {
+        "CWE-89": [
+          14,
+          0,
+          0
+        ],
+        "CWE-78": [
+          4,
+          0,
+          0
+        ],
+        "CWE-95": [
+          2,
+          0,
+          0
+        ],
+        "CWE-22": [
+          4,
+          0,
+          0
+        ],
+        "CWE-918": [
+          3,
+          1,
+          0
+        ],
+        "CWE-601": [
+          2,
+          1,
+          0
+        ],
+        "CWE-79": [
+          3,
+          0,
+          0
+        ],
+        "CWE-328": [
+          2,
+          0,
+          0
+        ],
+        "CWE-330": [
+          2,
+          0,
+          0
+        ],
+        "CWE-295": [
+          2,
+          0,
+          0
+        ],
+        "CWE-347": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1321": [
+          1,
+          0,
+          0
+        ],
+        "CWE-942": [
+          2,
+          0,
+          0
+        ],
+        "CWE-614": [
+          2,
+          0,
+          0
+        ],
+        "CWE-798": [
+          2,
+          0,
+          0
+        ],
+        "CWE-502": [
+          2,
+          0,
+          0
+        ],
+        "CWE-1336": [
+          1,
+          0,
+          0
+        ],
+        "CWE-489": [
+          1,
+          0,
+          0
+        ],
+        "CWE-1427": [
+          1,
+          0,
+          0
+        ]
+      },
+      "details": [
+        {
+          "case": "javascript/js01_sqli_template",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js02_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js03_sqli_placeholder_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js04_cmdi_exec",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js05_execfile_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js06_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js07_json_parse_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js08_path_sendfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js09_path_fs_readfile",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js10_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js11_ssrf_axios",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js12_ssrf_fetch",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js13_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js14_xss_res_send",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js15_xss_innerhtml",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js16_textcontent_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js17_weakhash",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js18_crypto_random_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js19_math_random_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js20_tls_reject",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js21_jwt_none",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js22_proto_lodash_merge",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js23_cors_credentials",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js24_cookie",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js25_secret",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js26_parseint_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js27_sqli_helper_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js28_proto_guarded_merge_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js29_ts_route",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js30_xss_escaped_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js31_xfile_cmdi",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "javascript/js32_redirect_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "app.js:7 CWE-601"
+          ]
+        },
+        {
+          "case": "python/py01_sqli_concat",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py02_sqli_fstring",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py03_sqli_param_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py04_sqli_int_cast_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py05_sqli_format_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py06_sqli_cross_function",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py07_cmdi_os_system",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py08_cmdi_shell_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py09_cmdi_list_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py10_cmdi_shlex_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py11_codei_eval",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py12_literal_eval_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py13_path_open",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py14_path_basename_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py15_path_send_file",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py16_ssrf_requests",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py17_ssrf_allowlist_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": [
+            "py17_ssrf_allowlist_safe.py:15 CWE-918"
+          ]
+        },
+        {
+          "case": "python/py18_redirect",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py19_redirect_url_for_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py20_deser_pickle",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py21_yaml_safe_load_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py22_yaml_load_unsafe",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py23_ssti",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py24_xss_return_html",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py25_xss_escape_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py26_weakhash_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py27_hash_checksum_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py28_weakrand_token",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py29_secrets_token_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py30_tls_verify_false",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py31_jwt_no_verify",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py32_hardcoded_password",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py33_env_secret_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py34_debug_true",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py35_cors_wildcard",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py36_cookie_insecure",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py37_prompt_injection",
+          "expected": 2,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py38_taint_via_dict",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py39_taint_class_method",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py40_django_raw",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py41_sqlalchemy_text",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py42_django_orm_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py43_xfile_sqli",
+          "expected": 1,
+          "missed": [],
+          "false_positives": []
+        },
+        {
+          "case": "python/py44_xfile_sanitized_safe",
+          "expected": 0,
+          "missed": [],
+          "false_positives": []
+        }
+      ]
+    }
+  }
+}
